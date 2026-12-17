@@ -566,6 +566,10 @@ file, ACE slot 2):
 
   `print` / `start` reports followed: `downloading` (`data.progress` 0 → 100), `checking`, then `preheating` with `filename` the name
   without `.3mf` and `origin3mf` the stored copy. **The file stays in the printer's storage** afterwards.
+- **Forcing a bed level before the print (Kobra S1 2.7.2.7, confirmed 2026-10-30):** add `"auto_leveling": 1` to `task_settings`
+  (so `{"ai_detect": 0, "camera_timelapse": 0, "auto_leveling": 1}`) in either form of `print` / `start`. The printer accepts it and
+  the job reports `downloading` → `checking` → **`auto_leveling`** → `printing`. The slicer binary's other `task_settings` keys are
+  `vibration_compensation`, `flow_calibration` and `dry_mode`; not tried on hardware.
 - `print` / `stop` with `{"taskid": "-1"}` stops such a job: `stopping`, then `state` `stoped`, `code` 10601 ("user initiated"),
   and `last_project.state` `stoped` with `supplies_usage` 0.
 
